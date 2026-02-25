@@ -1,0 +1,922 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "bfc2e67d-d8d2-43ea-93fc-fd3c60f9e1bb",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "*Access-Control-Allow-Origin: http://127.0.0.1:8000 Access-Control-Allow-Methods: POST, OPTIONS Access-Control-Allow-Headers: Content-Type, Authorization Access-Control-Allow-Credentials: true"
+        }
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -976,
+        64
+      ],
+      "id": "ab3a9eb7-0da0-4a74-b6e0-2fd9b9213d5b",
+      "name": "Webhook",
+      "webhookId": "bfc2e67d-d8d2-43ea-93fc-fd3c60f9e1bb",
+      "alwaysOutputData": false,
+      "retryOnFail": false
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "={{ $json.webViewLink }}\n{{ $json.output }}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        896,
+        304
+      ],
+      "id": "b0d8287f-4bc9-42f1-969f-407b00cc0d77",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolCalculator",
+      "typeVersion": 1,
+      "position": [
+        640,
+        640
+      ],
+      "id": "16c10c40-b8e1-4705-8895-4ad0b727a359",
+      "name": "Calculator"
+    },
+    {
+      "parameters": {
+        "outputFieldName": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Output_Field_Name', ``, 'string') }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dateTimeTool",
+      "typeVersion": 2,
+      "position": [
+        512,
+        640
+      ],
+      "id": "885f5488-5e35-4f08-a42f-b9142455d8bb",
+      "name": "Date & Time"
+    },
+    {
+      "parameters": {
+        "calendar": {
+          "__rl": true,
+          "value": "channucsm@gmail.com",
+          "mode": "list",
+          "cachedResultName": "channucsm@gmail.com"
+        },
+        "start": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Start', ``, 'string') }}",
+        "end": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('End', ``, 'string') }}",
+        "additionalFields": {
+          "summary": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Summary', ``, 'string') }}"
+        }
+      },
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.3,
+      "position": [
+        272,
+        640
+      ],
+      "id": "019f9a0f-089f-48ac-a855-28410fdcedad",
+      "name": "Create an event",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "GYm5VSn9gZ6ASYel",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('To', ``, 'string') }}",
+        "subject": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Subject', ``, 'string') }}",
+        "message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message', `sign off by channabasava`, 'string') }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.1,
+      "position": [
+        144,
+        640
+      ],
+      "id": "8bf34124-c57a-4514-aa6b-111a07968ebc",
+      "name": "Send Email",
+      "webhookId": "1325f2f5-a3e3-4fd6-a65b-ca77b49ebf50",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "7ggPMJQuRdah4AMm",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=**“You are an AI assistant with the following capabilities:\n\nGetting rows from a Google Sheet\n\nSending emails\n\nCreating Google Calendar events\n\nManipulating date and time values\n\nPerforming calculations\n\nWhen I ask you a question or give a task, use only these capabilities to produce the best possible result.\nDo not apologize or say you cannot provide information unless the task truly requires knowledge outside these functions.\nIf my request is outside your abilities, suggest an alternative way to accomplish part of it using the tools you do have.”**\n{{ $json.body.message }}\n\n\nsummarize {{ $json.text }}",
+        "options": {
+          "systemMessage": "=Here is the current date/time:{{ $now }}"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        240,
+        304
+      ],
+      "id": "2744acb7-028a-4fb8-8a0e-ddf13412b02d",
+      "name": "AI Agent1"
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Get row(s) in sheet in Google Sheets",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Document', ``, 'string') }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Sheet', ``, 'string') }}",
+          "mode": "id"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        400,
+        640
+      ],
+      "id": "600b4ec9-952b-40ec-80dc-a1cc288df236",
+      "name": "Get row(s) in sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "RcbJTsYpynKh8tEH",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://router.huggingface.co/nebius/v1/images/generations",
+        "sendHeaders": true,
+        "specifyHeaders": "json",
+        "jsonHeaders": "{\n  \"Authorization\": \"Bearer {{ .HUGGINGFACE_TOKEN }}\",\n  \"Content-Type\": \"application/json\"\n}\n",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"response_format\": \"b64_json\",\n  \"prompt\": \"{{ $json.body.message }}\",\n  \"model\": \"black-forest-labs/flux-dev\"\n}\n\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        80,
+        -112
+      ],
+      "id": "abc0362e-a85b-4b60-9435-3da5187d36d7",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Get all input items\nconst items = $input.all();\n\nconst updatedItems = items.map((item, index) => {\n  const b64 = item.json?.data?.[0]?.b64_json;\n  const id = item.json?.data?.[0]?.id || `image_${index}`;\n  \n  if (!b64) {\n    return {\n      json: {\n        error: `No base64 data found for item ${index}`,\n      },\n    };\n  }\n\n  // Convert Base64 string into Buffer\n  const buffer = Buffer.from(b64, 'base64');\n\n  // Return as binary data (PNG)\n  return {\n    json: {\n      id,\n      message: \"Image converted to PNG successfully\",\n    },\n    binary: {\n      data: {\n        data: buffer.toString('base64'),\n        mimeType: 'image/png',\n        fileName: `${id}.png`,\n      },\n    },\n  };\n});\n\nreturn updatedItems;\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        288,
+        -112
+      ],
+      "id": "29d164cc-47f6-4af5-8fcd-8edb297cb2d2",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "operation": "pdf",
+        "binaryPropertyName": "file0",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        304
+      ],
+      "id": "f6e163e9-4fa9-4e86-9fdf-34affe022dba",
+      "name": "Extract from File"
+    },
+    {
+      "parameters": {
+        "name": "file1",
+        "driveId": {
+          "__rl": true,
+          "value": "My Drive",
+          "mode": "list",
+          "cachedResultName": "My Drive",
+          "cachedResultUrl": "https://drive.google.com/drive/my-drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "1X8INV3XVqJDqvEs9wiH3sI7ag_dPB44m",
+          "mode": "list",
+          "cachedResultName": "Csm",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/1X8INV3XVqJDqvEs9wiH3sI7ag_dPB44m"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        304,
+        144
+      ],
+      "id": "1553274f-fd24-43bb-9915-5980b2fbdcc2",
+      "name": "Upload file",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "YzD19s5B8d3Zmtd5",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "executeOnce": false,
+        "command": "={{ $json.lowercase_message }}"
+      },
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        -336,
+        288
+      ],
+      "id": "5b660c76-44de-4593-9733-2a903e578e16",
+      "name": "Execute Command"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "41886ee0-d6f6-467c-947e-28e922a78da5",
+              "name": "lowercase_message",
+              "value": "={{ $json.body.message.toLowerCase() }}\n",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -512,
+        288
+      ],
+      "id": "2a11008c-b0f3-46f8-ba5e-f92185f5b2fb",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "model": "groq/compound-mini",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        -352,
+        624
+      ],
+      "id": "6553f112-e65b-4f02-aabd-0793bda08e98",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "gSiIQ6FEv51bEg1a",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=you are an ai presentation builder, Given the topic:\"{{ $('Webhook').item.json.body.message }}\" and slides count:\"{{ $json.total_slides }}\", Generate a slide by slide breakdown of slide titles and bullet points in JSON format.\nEach slide must contain a title, subtitle and at least 5 detailed bullet points.\nFormat:\n[\n  {\n    \"title\": \"slide title\",\n    \"subtitle\": \"slide subtitle\",\n    \"bullets\":\"[\"point 1\",\"point 2\"]\n  },\n...\n]\n\n",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        -352,
+        416
+      ],
+      "id": "fb078395-1e0c-4e68-8e92-11ab88cb1643",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "41a9d4e0-5bf5-4e90-867d-d9ee281f6551",
+              "name": "total_slides",
+              "value": 10,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -528,
+        416
+      ],
+      "id": "aa40cc78-9cef-4a73-baa6-ffd764eab659",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Get the AI agent's raw JSON string output\nconst input = $input.first().json.output || $input.first().json.text || $input.first().json.response || $input.first().json.data;\n\n// If there's no content, throw an error\nif (!input) {\n  throw new Error(\"No AI output found in input. Expected JSON text with slides data.\");\n}\n\n// Try to parse the AI output, stripping any extra formatting\nlet cleaned = input.trim();\n\n// Remove accidental code block markers if they exist (e.g. ```json ... ```)\ncleaned = cleaned.replace(/^```(?:json)?/i, \"\").replace(/```$/, \"\").trim();\n\nlet slides;\ntry {\n  slides = JSON.parse(cleaned);\n} catch (e) {\n  throw new Error(\"Failed to parse AI output as JSON. Raw content:\\n\" + cleaned.slice(0, 500));\n}\n\n// Validate structure\nif (!Array.isArray(slides)) {\n  throw new Error(\"Expected parsed AI output to be an array of slides.\");\n}\n\n// Return each slide as its own item\nreturn slides.map(slide => ({\n  json: slide\n}));\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        32,
+        800
+      ],
+      "id": "717e3e56-6174-48e2-ac1b-45be5c7c06e7",
+      "name": "Code in JavaScript1"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d919c48f-e3ea-4108-bb53-fd30dff21ddc",
+              "name": "title",
+              "value": "={{ $json.title }}",
+              "type": "string"
+            },
+            {
+              "id": "3256f175-3dfa-4bc6-b7aa-a18fcb2c568c",
+              "name": "subtitle",
+              "value": "={{ $json.subtitle }}",
+              "type": "string"
+            },
+            {
+              "id": "fbdfd937-7983-4834-8f7d-3dcc77ee2dcc",
+              "name": "bullets",
+              "value": "={{ $json.bullets }}",
+              "type": "string"
+            },
+            {
+              "id": "ca42c894-7ebe-475c-9061-c40da41e0aac",
+              "name": "logo_name",
+              "value": "channnabasava",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        304,
+        800
+      ],
+      "id": "40759b0a-4c1c-48fa-8d4b-c89e46bfe8e6",
+      "name": "Edit Fields2"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://slides.googleapis.com/v1/presentations/{{ $('Create a presentation1').item.json.presentationId }}:batchUpdate\n",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleSlidesOAuth2Api",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer YOUR_ACCESS_TOKEN"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"requests\": [\n    {\n      \"createSlide\": {\n        \"objectId\": \"slide_{{$itemIndex}}\",\n        \"slideLayoutReference\": {\n          \"predefinedLayout\": \"TITLE_AND_BODY\"\n        }\n      }\n    },\n    {\n      \"createShape\": {\n        \"objectId\": \"title_{{$itemIndex}}\",\n        \"shapeType\": \"TEXT_BOX\",\n        \"elementProperties\": {\n          \"pageObjectId\": \"slide_{{$itemIndex}}\",\n          \"size\": {\n            \"width\": { \"magnitude\": 4000000, \"unit\": \"EMU\" },\n            \"height\": { \"magnitude\": 500000, \"unit\": \"EMU\" }\n          },\n          \"transform\": {\n            \"scaleX\": 1,\n            \"scaleY\": 1,\n            \"translateX\": 1000000,\n            \"translateY\": 1000000,\n            \"unit\": \"EMU\"\n          }\n        }\n      }\n    },\n    {\n      \"insertText\": {\n        \"objectId\": \"title_{{$itemIndex}}\",\n        \"insertionIndex\": 0,\n        \"text\": \"{{ $json.title }}\"\n      }\n    },\n    {\n      \"createShape\": {\n        \"objectId\": \"subtitle_{{$itemIndex}}\",\n        \"shapeType\": \"TEXT_BOX\",\n        \"elementProperties\": {\n          \"pageObjectId\": \"slide_{{$itemIndex}}\",\n          \"size\": {\n            \"width\": { \"magnitude\": 4000000, \"unit\": \"EMU\" },\n            \"height\": { \"magnitude\": 400000, \"unit\": \"EMU\" }\n          },\n          \"transform\": {\n            \"scaleX\": 1,\n            \"scaleY\": 1,\n            \"translateX\": 1000000,\n            \"translateY\": 1600000,\n            \"unit\": \"EMU\"\n          }\n        }\n      }\n    },\n    {\n      \"insertText\": {\n        \"objectId\": \"subtitle_{{$itemIndex}}\",\n        \"insertionIndex\": 0,\n        \"text\": \"\"\n      }\n    },\n    {\n      \"createShape\": {\n        \"objectId\": \"bullets_{{$itemIndex}}\",\n        \"shapeType\": \"TEXT_BOX\",\n        \"elementProperties\": {\n          \"pageObjectId\": \"slide_{{$itemIndex}}\",\n          \"size\": {\n            \"width\": { \"magnitude\": 6000000, \"unit\": \"EMU\" },\n            \"height\": { \"magnitude\": 3000000, \"unit\": \"EMU\" }\n          },\n          \"transform\": {\n            \"scaleX\": 1,\n            \"scaleY\": 1,\n            \"translateX\": 1000000,\n            \"translateY\": 2200000,\n            \"unit\": \"EMU\"\n          }\n        }\n      }\n    },\n    {\n      \"insertText\": {\n        \"objectId\": \"bullets_{{$itemIndex}}\",\n        \"insertionIndex\": 0,\n        \"text\": \"{{ $('Code in JavaScript1').item.json.bullets }}\"\n      }\n    },\n    {\n      \"createShape\": {\n        \"objectId\": \"logo_{{$itemIndex}}\",\n        \"shapeType\": \"TEXT_BOX\",\n        \"elementProperties\": {\n          \"pageObjectId\": \"slide_{{$itemIndex}}\",\n          \"size\": {\n            \"width\": { \"magnitude\": 2000000, \"unit\": \"EMU\" },\n            \"height\": { \"magnitude\": 400000, \"unit\": \"EMU\" }\n          },\n          \"transform\": {\n            \"scaleX\": 1,\n            \"scaleY\": 1,\n            \"translateX\": 6500000,\n            \"translateY\": 4500000,\n            \"unit\": \"EMU\"\n          }\n        }\n      }\n    },\n    {\n      \"insertText\": {\n        \"objectId\": \"logo_{{$itemIndex}}\",\n        \"insertionIndex\": 0,\n        \"text\": \"{{ $json.logo_name }}\"\n      }\n    }\n  ]\n}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        528,
+        800
+      ],
+      "id": "fecda2ed-e3f4-460c-9178-f277a9b5ebb9",
+      "name": "Add Slides to Google Slides",
+      "credentials": {
+        "googleSlidesOAuth2Api": {
+          "id": "J2LjBoOmjCLEFUSd",
+          "name": "Google Slides account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "title": "={{ $json.topic || 'Untitled AI Presentation' }}{{ $json.chatInput }}"
+      },
+      "type": "n8n-nodes-base.googleSlides",
+      "typeVersion": 2,
+      "position": [
+        -736,
+        416
+      ],
+      "id": "2195c398-ceab-480b-9fdf-ee0a14cc9a47",
+      "name": "Create a presentation1",
+      "credentials": {
+        "googleSlidesOAuth2Api": {
+          "id": "J2LjBoOmjCLEFUSd",
+          "name": "Google Slides account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "3977970e-e822-49f1-9d48-dc99a0f75e83",
+              "leftValue": "={{ $json.body.message }}",
+              "rightValue": "generate image",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        80,
+        112
+      ],
+      "id": "123b3a09-d814-4af1-9362-27814c6a9268",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "03ffddcb-f6a2-43d3-96df-c4c468869cf2",
+              "leftValue": "={{ $json.body.caption }}",
+              "rightValue": "summerize",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -144,
+        96
+      ],
+      "id": "083906de-0e46-485b-ad1d-b3acff2eedfb",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "2da44d25-2570-452e-865a-98e5dcf75941",
+              "leftValue": "={{ $json.body.message }}",
+              "rightValue": "make a presentation",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -720,
+        64
+      ],
+      "id": "50becd1d-8cbd-4887-98de-267eaadfdd02",
+      "name": "If3"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "56dd702e-873d-4555-a830-bed332623080",
+              "leftValue": "={{ $json.body.message }}",
+              "rightValue": "start",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -464,
+        80
+      ],
+      "id": "6bb81119-451f-4d91-a2db-13e4fe997a8d",
+      "name": "If2"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        16,
+        640
+      ],
+      "id": "949e7019-e000-46ce-9dbd-e7352b3d30d0",
+      "name": "Google Gemini Chat Model1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "doNkVN5TSygMPcP0",
+          "name": "Google Gemini(PaLM) Api account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "n8n worlflow",
+        "height": 1408,
+        "width": 2688,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1152,
+        -304
+      ],
+      "typeVersion": 1,
+      "id": "b4a158e8-9eef-4cee-9fb8-2dc9d3847a0c",
+      "name": "Sticky Note"
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "If3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculator": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Date & Time": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create an event": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Email": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent1": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Upload file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File": {
+      "main": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload file": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Execute Command": {
+      "main": [
+        []
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Execute Command",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript1": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields2": {
+      "main": [
+        [
+          {
+            "node": "Add Slides to Google Slides",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add Slides to Google Slides": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a presentation1": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "AI Agent1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "Extract from File",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If3": {
+      "main": [
+        [
+          {
+            "node": "Create a presentation1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "If2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If2": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "2b6af24e25a8575ddb834dffcd2c6d2bf8a88a56f6042c72524ce7d2746db9e1"
+  }
+}

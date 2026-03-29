@@ -167,7 +167,7 @@
         "url": "https://router.huggingface.co/nebius/v1/images/generations",
         "sendHeaders": true,
         "specifyHeaders": "json",
-        "jsonHeaders": "{\n  \"Authorization\": \"Bearer {{ .HUGGINGFACE_TOKEN }}\",\n  \"Content-Type\": \"application/json\"\n}\n",
+        "jsonHeaders": "{\n  \"Authorization\": \"Bearer {{ $env.HUGGINGFACE_TOKEN }}\",\n  \"Content-Type\": \"application/json\"\n}\n",
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={\n  \"response_format\": \"b64_json\",\n  \"prompt\": \"{{ $json.body.message }}\",\n  \"model\": \"black-forest-labs/flux-dev\"\n}\n\n",

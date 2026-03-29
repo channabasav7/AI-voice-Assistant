@@ -1,7 +1,8 @@
 const http = require('http');
+require('dotenv').config();
 
-const PORT = 3000;
-const N8N_WEBHOOK = 'http://localhost:5678/webhook-test/bfc2e67d-d8d2-43ea-93fc-fd3c60f9e1bb';
+const PORT = process.env.PORT || 3000;
+const N8N_WEBHOOK = process.env.N8N_WEBHOOK_URL || 'http://localhost:5678/webhook-test/bfc2e67d-d8d2-43ea-93fc-fd3c60f9e1bb';
 
 const server = http.createServer(async (req, res) => {
     // Enable CORS
